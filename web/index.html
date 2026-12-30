@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analisis Machine Learning | Clustering Online Retail &amp; Classification Banknote</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <span class="brand-mark" aria-hidden="true">ML</span>
+        <div>
+          <p class="brand-title">Workbench Machine Learning UAS</p>
+          <p class="brand-subtitle">Agglomerative Clustering &amp; Gradient Boosting</p>
+        </div>
+      </div>
+
+      <nav class="primary-nav" aria-label="Navigasi modul aplikasi">
+        <div class="nav-tablist" role="tablist" aria-label="Pilih modul analisis">
+          <button
+            id="tab-overview"
+            class="nav-tab is-active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-overview"
+            tabindex="0"
+            data-target="overview"
+          >Beranda</button>
+          <button
+            id="tab-clustering"
+            class="nav-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-clustering"
+            tabindex="-1"
+            data-target="clustering"
+          >Clustering RFM</button>
+          <button
+            id="tab-classification"
+            class="nav-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-classification"
+            tabindex="-1"
+            data-target="classification"
+          >Classification Banknote</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-shell">
+    <div id="global-status" class="status-banner is-loading" role="status" aria-live="polite">
+      Memuat artefak model dan ringkasan evaluasi dari server...
+    </div>
+
+    <!-- PANEL 1: BERANDA & RINGKASAN -->
+    <section
+      id="panel-overview"
+      class="tab-panel is-active"
+      role="tabpanel"
+      aria-labelledby="tab-overview"
+    >
+      <div class="hero-band">
+        <div class="hero-copy">
+          <p class="section-kicker">Implementasi Proyek UAS Machine Learning</p>
+          <h1>Segmentasi Pelanggan Ritel dan Deteksi Keaslian Uang Kertas</h1>
+          <p class="lead-text">
+            Aplikasi web ini menghubungkan artefak pemodelan hasil eksperimen notebook secara langsung:
+            segmentasi pelanggan <strong>Online Retail</strong> berbasis RFM dengan
+            <strong>Agglomerative Clustering</strong> serta klasifikasi keaslian uang kertas
+            <strong>Banknote Authentication</strong> menggunakan <strong>Gradient Boosting</strong>.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-clustering" data-jump="clustering">
+              Buka Modul Clustering RFM
+            </button>
+            <button type="button" class="btn btn-classification" data-jump="classification">
+              Buka Modul Classification Banknote
+            </button>
+          </div>
+        </div>
+
+        <aside class="hero-meta-panel" aria-label="Ringkasan artefak aktif">
+          <h2>Status Artefak Model</h2>
+          <dl class="meta-list" id="overview-artifact-list">
+            <div><dt>Algoritma Clustering</dt><dd id="ov-cl-algo">-</dd></div>
+            <div><dt>Dataset Clustering</dt><dd id="ov-cl-ds">-</dd></div>
+            <div><dt>Algoritma Classification</dt><dd id="ov-cf-algo">-</dd></div>
+            <div><dt>Dataset Classification</dt><dd id="ov-cf-ds">-</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="split-summary">
+        <article class="domain-panel panel-cobalt">
+          <div class="panel-header">
+            <div>
+              <p class="domain-label cobalt-text">Modul 1: Unsupervised Learning</p>
+              <h2>Agglomerative Clustering (Online Retail)</h2>
+            </div>
+            <span class="tag tag-cobalt" id="tag-cl-params">-</span>
+          </div>
+          <p class="panel-desc">
+            Data transaksi mentah dibersihkan dan diagregasi menjadi profil RFM per pelanggan,
+            ditransformasi dengan <code>log1p</code> serta distandardisasi sebelum dikelompokkan
+            ke dalam 4 segmen perilaku belanja.
+          </p>
+          <div class="kpi-row">
+            <div class="kpi-box">
+              <span class="kpi-label">Pelanggan RFM</span>
+              <strong class="kpi-value mono" id="kpi-cl-customers">-</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Silhouette Score</span>
+              <strong class="kpi-value mono" id="kpi-cl-sil">-</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Davies-Bouldin</span>
+              <strong class="kpi-value mono" id="kpi-cl-dbi">-</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Calinski-Harabasz</span>
+              <strong class="kpi-value mono" id="kpi-cl-chi">-</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="domain-panel panel-emerald">
+          <div class="panel-header">
+            <div>
+              <p class="domain-label emerald-text">Modul 2: Supervised Learning</p>
+              <h2>Gradient Boosting (Banknote Authentication)</h2>
+            </div>
+            <span class="tag tag-emerald" id="tag-cf-params">-</span>
+          </div>
+          <p class="panel-desc">
+            Model klasifikasi biner dilatih pada sampel unik bebas duplikat (anti-kebocoran data)
+            menggunakan 4 fitur statistik Wavelet Transform citra uang kertas.
+          </p>
+          <div class="kpi-row">
+            <div class="kpi-box">
+              <span class="kpi-label">Akurasi Uji (80:20)</span>
+              <strong class="kpi-value mono" id="kpi-cf-acc">-</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">ROC-AUC Uji</span>
+              <strong class="kpi-value mono" id="kpi-cf-auc">-</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">OOF 5-Fold CV</span>
+              <strong class="kpi-value mono" id="kpi-cf-oof">-</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Fitur Utama</span>
+              <strong class="kpi-value mono" id="kpi-cf-top-feat">-</strong>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <section class="surface-block">
+        <div class="block-head">
+          <h2>Ringkasan Komparatif Pipeline Pemodelan</h2>
+          <p class="muted-note">Seluruh metrik dan jumlah data dibaca langsung dari artefak JSON hasil eksekusi notebook.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Aspek</th>
+                <th scope="col">Modul Clustering (Online Retail)</th>
+                <th scope="col">Modul Classification (Banknote Authentication)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Sumber Dataset</td>
+                <td id="cmp-cl-ds">-</td>
+                <td id="cmp-cf-ds">-</td>
+              </tr>
+              <tr>
+                <td>Ukuran Data Mentah ke Bersih</td>
+                <td class="mono" id="cmp-cl-rows">-</td>
+                <td class="mono" id="cmp-cf-rows">-</td>
+              </tr>
+              <tr>
+                <td>Fitur Pemodelan</td>
+                <td id="cmp-cl-feats">-</td>
+                <td id="cmp-cf-feats">-</td>
+              </tr>
+              <tr>
+                <td>Preprocessing Utama</td>
+                <td>Hapus null/retur/non-positif/duplikat, log1p, StandardScaler</td>
+                <td>Hapus duplikat sebelum split, stratified split 80:20 (rs=42)</td>
+              </tr>
+              <tr>
+                <td>Mode Operasional Aplikasi</td>
+                <td>Batch clustering ulang (fit_predict) &amp; Estimasi Nearest Centroid</td>
+                <td>Prediksi 1 sampel (probabilitas) &amp; Prediksi Batch CSV</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- PANEL 2: MODUL CLUSTERING -->
+    <section
+      id="panel-clustering"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-clustering"
+      hidden
+    >
+      <div class="module-intro">
+        <div>
+          <p class="section-kicker cobalt-text">Modul Clustering | Online Retail (UCI ID 352)</p>
+          <h2>Segmentasi Pelanggan Berbasis RFM dengan Agglomerative Clustering</h2>
+        </div>
+        <div class="inline-metrics">
+          <span>Model Referensi: <strong class="mono" id="cl-hdr-model">-</strong></span>
+          <span>Noise: <strong class="mono" id="cl-hdr-noise">-</strong></span>
+        </div>
+      </div>
+
+      <!-- 2A: Tabel Profil & Grafik Segmen Referensi -->
+      <section class="surface-block">
+        <div class="block-head">
+          <h3>Profil 4 Segmen Pelanggan Referensi</h3>
+          <p class="muted-note">Nilai rata-rata ditampilkan dalam satuan asli (hari, jumlah transaksi, Pound Sterling).</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Segmen Bisnis</th>
+                <th scope="col" class="num">Pelanggan</th>
+                <th scope="col" class="num">Proporsi</th>
+                <th scope="col" class="num">Recency Mean</th>
+                <th scope="col" class="num">Frequency Mean</th>
+                <th scope="col" class="num">Monetary Mean</th>
+                <th scope="col" class="num">Kontribusi Omzet</th>
+              </tr>
+            </thead>
+            <tbody id="cl-segment-tbody">
+              <tr><td colspan="8" class="empty-cell">Memuat profil segmen...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="charts-grid-two">
+          <div class="chart-card">
+            <h4>Proporsi Pelanggan vs Kontribusi Pendapatan (%)</h4>
+            <div id="chart-cl-revenue" class="svg-chart-host"></div>
+          </div>
+          <div class="chart-card">
+            <h4>Proyeksi PCA 2D Sebaran Cluster Referensi</h4>
+            <div id="chart-cl-pca" class="svg-chart-host"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2B: Mode Batch Clustering Ulang -->
+      <section class="surface-block">
+        <div class="block-head">
+          <div>
+            <h3>Mode Batch Clustering Ulang (Agglomerative fit_predict)</h3>
+            <p class="muted-note">
+              Unggah berkas CSV/XLSX (kolom RFM: <code>Recency, Frequency, Monetary</code>
+              atau transaksi mentah Online Retail) untuk menjalankan pembersihan, transformasi
+              <code>log1p + StandardScaler</code>, dan clustering ulang.
+            </p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="/api/clustering/sample-csv" download>
+            Unduh Contoh CSV RFM
+          </a>
+        </div>
+
+        <form id="form-cl-batch" class="batch-controls" novalidate>
+          <div class="field-group field-file">
+            <label for="cl-batch-file">Berkas Data Pelanggan / Transaksi (.csv, .xlsx)</label>
+            <input id="cl-batch-file" name="file" type="file" accept=".csv,.xlsx">
+          </div>
+          <div class="field-group">
+            <label for="cl-batch-k">Jumlah Cluster (k)</label>
+            <select id="cl-batch-k" name="n_clusters">
+              <option value="2">2 Cluster</option>
+              <option value="3">3 Cluster</option>
+              <option value="4" selected>4 Cluster (Rekomendasi)</option>
+              <option value="5">5 Cluster</option>
+              <option value="6">6 Cluster</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="cl-batch-linkage">Metode Linkage</label>
+            <select id="cl-batch-linkage" name="linkage">
+              <option value="ward" selected>ward (Rekomendasi)</option>
+              <option value="complete">complete</option>
+              <option value="average">average</option>
+              <option value="single">single</option>
+            </select>
+          </div>
+          <div class="form-actions-inline">
+            <button type="submit" class="btn btn-clustering" id="btn-cl-batch-run">
+              Jalankan Batch Clustering
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-cl-batch-sample">
+              Uji dengan Sampel 120 Pelanggan
+            </button>
+          </div>
+        </form>
+
+        <div id="cl-batch-feedback" class="feedback-box" role="status" aria-live="polite" hidden></div>
+
+        <div id="cl-batch-empty" class="empty-state">
+          Belum ada proses batch clustering yang dijalankan. Unggah berkas CSV/XLSX atau klik
+          <strong>Uji dengan Sampel 120 Pelanggan</strong> untuk menjalankan
+          <code>AgglomerativeClustering.fit_predict()</code> secara langsung.
+        </div>
+
+        <div id="cl-batch-results" hidden>
+          <div class="result-toolbar">
+            <p class="result-summary-line" id="cl-batch-summary-text"></p>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-cl-batch-download">
+              Unduh Hasil Clustering (.csv)
+            </button>
+          </div>
+
+          <div class="kpi-row kpi-row-4">
+            <div class="kpi-box">
+              <span class="kpi-label">Pelanggan Diproses</span>
+              <strong class="kpi-value mono" id="batch-kpi-n">-</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Silhouette Score</span>
+              <strong class="kpi-value mono" id="batch-kpi-sil">-</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Davies-Bouldin Index</span>
+              <strong class="kpi-value mono" id="batch-kpi-dbi">-</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Calinski-Harabasz</span>
+              <strong class="kpi-value mono" id="batch-kpi-chi">-</strong>
+            </div>
+          </div>
+
+          <div class="charts-grid-two">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Segmen Hasil Batch</th>
+                    <th scope="col" class="num">Jumlah</th>
+                    <th scope="col" class="num">Recency</th>
+                    <th scope="col" class="num">Freq</th>
+                    <th scope="col" class="num">Monetary</th>
+                  </tr>
+                </thead>
+                <tbody id="cl-batch-tbody"></tbody>
+              </table>
+            </div>
+            <div class="chart-card">
+              <h4>Visualisasi PCA 2D Hasil Batch Clustering</h4>
+              <div id="chart-cl-batch-pca" class="svg-chart-host"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2C: Estimasi 1 Data Baru (Nearest Centroid) -->
+      <section class="surface-block">
+        <div class="block-head">
+          <h3>Estimasi Segmen 1 Pelanggan (Pendekatan Tambahan: Nearest Centroid)</h3>
+        </div>
+        <div class="method-notice" role="note">
+          <strong>Catatan Metodologis:</strong> Algoritma <code>AgglomerativeClustering</code> tidak
+          memiliki metode <code>.predict()</code> bawaan untuk satu data baru. Estimasi di bawah ini
+          menggunakan mekanisme tambahan <strong>Nearest Centroid</strong> (jarak Euclidean minimum
+          pada ruang <code>log1p + StandardScaler</code> terhadap centroid 4 cluster historis).
+        </div>
+
+        <div class="two-col-interactive">
+          <form id="form-cl-single" class="input-panel" novalidate>
+            <div class="preset-row" aria-label="Preset profil pelanggan">
+              <span class="preset-label">Contoh Cepat:</span>
+              <button type="button" class="chip-btn" data-cl-preset="vip">VIP Loyal (R=5, F=25, M=15000)</button>
+              <button type="button" class="chip-btn" data-cl-preset="active">Aktif (R=12, F=5, M=1600)</button>
+              <button type="button" class="chip-btn" data-cl-preset="hibernating">Hibernating (R=210, F=1, M=180)</button>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="field-group">
+                <label for="cl-recency">Recency (hari)</label>
+                <input id="cl-recency" name="recency" type="number" step="1" min="0" value="5" required>
+              </div>
+              <div class="field-group">
+                <label for="cl-frequency">Frequency (faktur)</label>
+                <input id="cl-frequency" name="frequency" type="number" step="1" min="1" value="25" required>
+              </div>
+              <div class="field-group">
+                <label for="cl-monetary">Monetary (GBP)</label>
+                <input id="cl-monetary" name="monetary" type="number" step="0.01" min="0.01" value="15000" required>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-clustering" id="btn-cl-single-run">
+                Hitung Estimasi Segmen
+              </button>
+            </div>
+            <div id="cl-single-error" class="feedback-box is-error" role="alert" hidden></div>
+          </form>
+
+          <div class="output-panel" id="cl-single-output">
+            <div id="cl-single-empty" class="empty-state">
+              Masukkan nilai Recency, Frequency, dan Monetary lalu tekan
+              <strong>Hitung Estimasi Segmen</strong> untuk melihat jarak Euclidean ke keempat centroid.
+            </div>
+            <div id="cl-single-result" hidden>
+              <p class="result-eyebrow">Hasil Pendekatan Nearest Centroid</p>
+              <h4 id="cl-res-segment" class="result-headline">-</h4>
+              <p id="cl-res-meta" class="mono small-meta"></p>
+              <p id="cl-res-rec" class="recommendation-text"></p>
+              <table class="data-table compact-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Cluster</th>
+                    <th scope="col">Segmen</th>
+                    <th scope="col" class="num">Jarak Euclidean (Z-Space)</th>
+                  </tr>
+                </thead>
+                <tbody id="cl-res-dist-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2D: Eksplorasi Tabel Pelanggan Referensi -->
+      <section class="surface-block">
+        <div class="block-head">
+          <h3>Eksplorasi Data Pelanggan Hasil Clustering</h3>
+          <div class="filter-bar">
+            <label class="sr-only" for="cl-filter-segment">Filter segmen</label>
+            <select id="cl-filter-segment">
+              <option value="ALL">Semua Segmen</option>
+              <option value="Champions / VIP Loyal">Champions / VIP Loyal</option>
+              <option value="Active Loyal Customers">Active Loyal Customers</option>
+              <option value="At-Risk / Potential Loyalists">At-Risk / Potential Loyalists</option>
+              <option value="Hibernating / Low-Value">Hibernating / Low-Value</option>
+            </select>
+            <label class="sr-only" for="cl-filter-search">Cari CustomerID atau Negara</label>
+            <input id="cl-filter-search" type="search" placeholder="Cari CustomerID / Negara...">
+          </div>
+        </div>
+        <p class="muted-note" id="cl-customer-count"></p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">CustomerID</th>
+                <th scope="col">Negara</th>
+                <th scope="col" class="num">Recency (hari)</th>
+                <th scope="col" class="num">Frequency</th>
+                <th scope="col" class="num">Monetary (GBP)</th>
+                <th scope="col">Segmen</th>
+              </tr>
+            </thead>
+            <tbody id="cl-customers-tbody">
+              <tr><td colspan="6" class="empty-cell">Memuat daftar pelanggan...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- PANEL 3: MODUL CLASSIFICATION -->
+    <section
+      id="panel-classification"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-classification"
+      hidden
+    >
+      <div class="module-intro">
+        <div>
+          <p class="section-kicker emerald-text">Modul Classification | Banknote Authentication (UCI ID 267)</p>
+          <h2>Deteksi Keaslian Uang Kertas dengan Gradient Boosting</h2>
+        </div>
+        <div class="inline-metrics">
+          <span>Model: <strong class="mono" id="cf-hdr-model">-</strong></span>
+          <span>OOF 5-Fold CV: <strong class="mono" id="cf-hdr-oof">-</strong></span>
+        </div>
+      </div>
+
+      <!-- 3A: Prediksi Tunggal -->
+      <section class="surface-block">
+        <div class="block-head">
+          <h3>Prediksi Keaslian 1 Sampel Uang Kertas</h3>
+          <p class="muted-note">Masukkan 4 fitur numerik kontinu hasil ekstraksi Wavelet Transform citra uang kertas.</p>
+        </div>
+
+        <div class="two-col-interactive">
+          <form id="form-cf-single" class="input-panel" novalidate>
+            <div class="preset-row" aria-label="Preset sampel uang kertas">
+              <span class="preset-label">Contoh Cepat:</span>
+              <button type="button" class="chip-btn" data-cf-preset="authentic">Pola Uang Asli</button>
+              <button type="button" class="chip-btn" data-cf-preset="counterfeit">Pola Uang Palsu</button>
+              <button type="button" class="chip-btn" data-cf-preset="boundary">Dekat Batas Keputusan</button>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="cf-variance">variance (Wavelet)</label>
+                <input id="cf-variance" name="variance" type="number" step="0.0001" value="3.6216" required>
+              </div>
+              <div class="field-group">
+                <label for="cf-skewness">skewness (Wavelet)</label>
+                <input id="cf-skewness" name="skewness" type="number" step="0.0001" value="8.6661" required>
+              </div>
+              <div class="field-group">
+                <label for="cf-curtosis">curtosis (Wavelet)</label>
+                <input id="cf-curtosis" name="curtosis" type="number" step="0.0001" value="-2.8073" required>
+              </div>
+              <div class="field-group">
+                <label for="cf-entropy">entropy (Citra)</label>
+                <input id="cf-entropy" name="entropy" type="number" step="0.0001" value="-0.4470" required>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-classification" id="btn-cf-single-run">
+                Prediksi Keaslian Uang
+              </button>
+            </div>
+            <div id="cf-single-error" class="feedback-box is-error" role="alert" hidden></div>
+          </form>
+
+          <div class="output-panel">
+            <div id="cf-single-empty" class="empty-state">
+              Masukkan 4 fitur Wavelet atau pilih salah satu contoh cepat lalu tekan
+              <strong>Prediksi Keaslian Uang</strong>.
+            </div>
+            <div id="cf-single-result" hidden>
+              <p class="result-eyebrow">Hasil Prediksi Gradient Boosting</p>
+              <div id="cf-verdict-box" class="verdict-banner">
+                <strong id="cf-verdict-label">-</strong>
+                <span id="cf-verdict-conf" class="mono">-</span>
+              </div>
+
+              <div class="prob-meters">
+                <div class="prob-row">
+                  <div class="prob-label-line">
+                    <span>Probabilitas Uang Asli (Kelas 0)</span>
+                    <strong class="mono" id="cf-prob-auth-text">0%</strong>
+                  </div>
+                  <div class="meter-track" role="progressbar" aria-label="Probabilitas uang asli" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="cf-prob-auth-track">
+                    <div id="cf-prob-auth-bar" class="meter-fill fill-emerald" style="width: 0%"></div>
+                  </div>
+                </div>
+                <div class="prob-row">
+                  <div class="prob-label-line">
+                    <span>Probabilitas Uang Palsu (Kelas 1)</span>
+                    <strong class="mono" id="cf-prob-fake-text">0%</strong>
+                  </div>
+                  <div class="meter-track" role="progressbar" aria-label="Probabilitas uang palsu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="cf-prob-fake-track">
+                    <div id="cf-prob-fake-bar" class="meter-fill fill-crimson" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="muted-note" id="cf-fi-note"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3B: Prediksi Batch CSV -->
+      <section class="surface-block">
+        <div class="block-head">
+          <div>
+            <h3>Prediksi Batch CSV (Multi-Sampel Banknote)</h3>
+            <p class="muted-note">
+              Unggah berkas CSV berisi kolom <code>variance, skewness, curtosis, entropy</code>
+              untuk memprediksi banyak sampel sekaligus.
+            </p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="/api/classification/sample-csv" download>
+            Unduh Contoh CSV Banknote
+          </a>
+        </div>
+
+        <form id="form-cf-batch" class="batch-controls" novalidate>
+          <div class="field-group field-file">
+            <label for="cf-batch-file">Berkas CSV Banknote (.csv, .txt)</label>
+            <input id="cf-batch-file" name="file" type="file" accept=".csv,.txt">
+          </div>
+          <div class="form-actions-inline">
+            <button type="submit" class="btn btn-classification" id="btn-cf-batch-run">
+              Prediksi Berkas CSV
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-cf-batch-sample">
+              Uji dengan Sampel 24 Data
+            </button>
+          </div>
+        </form>
+
+        <div id="cf-batch-feedback" class="feedback-box" role="status" aria-live="polite" hidden></div>
+
+        <div id="cf-batch-empty" class="empty-state">
+          Belum ada batch klasifikasi yang dijalankan. Unggah berkas CSV atau tekan
+          <strong>Uji dengan Sampel 24 Data</strong>.
+        </div>
+
+        <div id="cf-batch-results" hidden>
+          <div class="result-toolbar">
+            <p class="result-summary-line" id="cf-batch-summary-text"></p>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-cf-batch-download">
+              Unduh Hasil Prediksi (.csv)
+            </button>
+          </div>
+
+          <div class="kpi-row kpi-row-3">
+            <div class="kpi-box">
+              <span class="kpi-label">Total Sampel</span>
+              <strong class="kpi-value mono" id="cf-batch-total">-</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Diprediksi Asli (0)</span>
+              <strong class="kpi-value mono emerald-text" id="cf-batch-auth">-</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Diprediksi Palsu (1)</span>
+              <strong class="kpi-value mono crimson-text" id="cf-batch-fake">-</strong>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col" class="num">#</th>
+                  <th scope="col" class="num">variance</th>
+                  <th scope="col" class="num">skewness</th>
+                  <th scope="col" class="num">curtosis</th>
+                  <th scope="col" class="num">entropy</th>
+                  <th scope="col">Prediksi</th>
+                  <th scope="col" class="num">Prob. Asli</th>
+                  <th scope="col" class="num">Prob. Palsu</th>
+                </tr>
+              </thead>
+              <tbody id="cf-batch-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3C: Evaluasi Model & Feature Importance -->
+      <section class="surface-block">
+        <div class="block-head">
+          <h3>Evaluasi Model Referensi &amp; Feature Importance</h3>
+          <p class="muted-note">Ringkasan kinerja pada data uji 80:20 dan validasi silang 5-Fold Out-of-Fold.</p>
+        </div>
+
+        <div class="charts-grid-two">
+          <div class="chart-card">
+            <h4>Tingkat Kepentingan Fitur (Feature Importance)</h4>
+            <div id="chart-cf-fi" class="svg-chart-host"></div>
+          </div>
+          <div class="chart-card">
+            <h4>Confusion Matrix Data Uji (80:20) &amp; OOF 5-Fold CV</h4>
+            <div class="cm-pair" id="cf-cm-container"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Proyek Ujian Akhir Semester Machine Learning | Agglomerative Clustering &amp; Gradient Boosting</p>
+      <p class="mono">Python (Tornado + scikit-learn) | Artefak Aktif: artifacts/</p>
+    </div>
+  </footer>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

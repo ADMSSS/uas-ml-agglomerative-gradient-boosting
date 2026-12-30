@@ -1,0 +1,23 @@
+# Virtual environment & Python cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environment & OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Duplicate compressed dataset archives (extracted files are tracked)
+online+retail.zip
+banknote+authentication.zip
+
+# Report files & report assets (excluded from repository)
+Laporan_Proyek_UAS_ML_Agglomerative_GradientBoosting.docx
+Laporan_Proyek_UAS_ML_Agglomerative_GradientBoosting.pdf
+report_assets/

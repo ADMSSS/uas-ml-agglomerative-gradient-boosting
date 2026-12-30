@@ -1,0 +1,23 @@
+.git/
+.gitignore
+.venv/
+venv/
+.env
+.env.*
+**/__pycache__/
+**/*.py[cod]
+.pytest_cache/
+**/.ipynb_checkpoints/
+**/.DS_Store
+Thumbs.db
+*.ipynb
+Online Retail.xlsx
+*.zip
+*.docx
+*.pdf
+report_assets/
+artifacts/clustering/agg_model.joblib
+tests/
+render.yaml
+README.md
+requirements.txt

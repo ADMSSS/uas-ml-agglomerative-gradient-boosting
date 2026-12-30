@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: uas-ml-agglomerative-gradient-boosting
+    runtime: python
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r requirements-prod.txt
+    startCommand: python app.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.4"

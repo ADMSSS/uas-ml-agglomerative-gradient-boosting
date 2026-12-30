@@ -1,0 +1,40 @@
+{
+  "algorithm": "AgglomerativeClustering",
+  "dataset": "Online Retail (UCI ID 352)",
+  "raw_rows": 541909,
+  "clean_rows": 392692,
+  "n_customers": 4338,
+  "snapshot_date": "2011-12-10 12:50:00",
+  "features": [
+    "Recency",
+    "Frequency",
+    "Monetary"
+  ],
+  "preprocessing": [
+    "dropna(CustomerID)",
+    "remove InvoiceNo starting with C",
+    "Quantity>0 & UnitPrice>0",
+    "drop_duplicates",
+    "RFM aggregation",
+    "np.log1p",
+    "StandardScaler"
+  ],
+  "parameters": {
+    "n_clusters": 4,
+    "linkage": "ward",
+    "metric": "euclidean"
+  },
+  "metrics": {
+    "silhouette_score": 0.28,
+    "davies_bouldin_index": 1.0992,
+    "calinski_harabasz_index": 2739.57,
+    "noise_count": 0
+  },
+  "segment_map": {
+    "0": "Hibernating / Low-Value",
+    "1": "Active Loyal Customers",
+    "2": "At-Risk / Potential Loyalists",
+    "3": "Champions / VIP Loyal"
+  },
+  "single_point_assignment_note": "AgglomerativeClustering tidak memiliki .predict() bawaan. Aplikasi menggunakan mode batch clustering ulang dan pendekatan Nearest Centroid pada ruang fitur terstandardisasi untuk estimasi 1 data baru."
+}
