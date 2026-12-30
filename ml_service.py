@@ -14,11 +14,13 @@ import numpy as np
 import pandas as pd
 from sklearn.cluster import AgglomerativeClustering
 from sklearn.decomposition import PCA
+from sklearn.ensemble import GradientBoostingClassifier
 from sklearn.metrics import (
     calinski_harabasz_score,
     davies_bouldin_score,
     silhouette_score,
 )
+from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
 logger = logging.getLogger(__name__)
@@ -267,16 +269,60 @@ class MLService:
 
         self._cluster_summary = pd.read_csv(clustering_dir / "cluster_summary.csv")
         self._rfm_clustered = pd.read_csv(clustering_dir / "rfm_clustered.csv")
-        self._rfm_scaler = joblib.load(clustering_dir / "rfm_scaler.joblib")
-        centroid_bundle = joblib.load(clustering_dir / "cluster_centroids.joblib")
-        self._cluster_centroids: pd.DataFrame = centroid_bundle["centroids"]
-        self._segment_map: dict[int, str] = {
-            int(k): str(v) for k, v in centroid_bundle["segment_map"].items()
+        self._feature_importance = pd.read_csv(classification_dir / "feature_importance.csv")
+
+        try:
+            self._rfm_scaler = joblib.load(clustering_dir / "rfm_scaler.joblib")
+            centroid_bundle = joblib.load(clustering_dir / "cluster_centroids.joblib")
+            self._cluster_centroids: pd.DataFrame = centroid_bundle["centroids"]
+            self._segment_map: dict[int, str] = {
+                int(k): str(v) for k, v in centroid_bundle["segment_map"].items()
+            }
+        except Exception:
+            logger.warning("Falling back to rebuilding RFM scaler/centroids from CSV artifact.")
+            self._rebuild_clustering_state()
+
+        try:
+            self._gb_model = joblib.load(classification_dir / "gb_banknote_model.joblib")
+        except Exception:
+            logger.warning("Falling back to retraining deterministic GradientBoosting model from dataset.")
+            self._gb_model = self._rebuild_banknote_model()
+
+        self._pca_preview = self._build_reference_pca_preview()
+
+    def _rebuild_clustering_state(self) -> None:
+        """Rebuild exact RFM StandardScaler and centroids from rfm_clustered.csv if pickle differs."""
+        scaler = StandardScaler()
+        scaled = scaler.fit_transform(np.log1p(self._rfm_clustered[RFM_FEATURES]))
+        scaled_df = pd.DataFrame(scaled, columns=RFM_FEATURES)
+        scaled_df["Cluster"] = self._rfm_clustered["Cluster"].astype(int).values
+        self._rfm_scaler = scaler
+        self._cluster_centroids = scaled_df.groupby("Cluster")[RFM_FEATURES].mean()
+        self._segment_map = {
+            int(k): str(v) for k, v in self._clustering_meta["segment_map"].items()
         }
 
-        self._gb_model = joblib.load(classification_dir / "gb_banknote_model.joblib")
-        self._feature_importance = pd.read_csv(classification_dir / "feature_importance.csv")
-        self._pca_preview = self._build_reference_pca_preview()
+    def _rebuild_banknote_model(self) -> GradientBoostingClassifier:
+        """Rebuild deterministic GradientBoostingClassifier matching notebook config if pickle differs."""
+        src_path = self.base_dir / "data_banknote_authentication.txt"
+        df = pd.read_csv(src_path, names=BANKNOTE_FEATURES + ["class"]).drop_duplicates().reset_index(drop=True)
+        split_cfg = self._classification_meta["split"]
+        params = self._classification_meta["best_params"]
+        X_train, _, y_train, _ = train_test_split(
+            df[BANKNOTE_FEATURES],
+            df["class"],
+            test_size=float(split_cfg["test_size"]),
+            random_state=int(split_cfg["random_state"]),
+            stratify=df["class"],
+        )
+        model = GradientBoostingClassifier(
+            learning_rate=float(params["learning_rate"]),
+            n_estimators=int(params["n_estimators"]),
+            max_depth=int(params["max_depth"]),
+            random_state=int(params["random_state"]),
+        )
+        model.fit(X_train, y_train)
+        return model
 
     def _build_reference_pca_preview(self) -> dict[str, Any]:
         """Project reference 4,338 RFM customers to 2D PCA and stratify-sample for charts."""

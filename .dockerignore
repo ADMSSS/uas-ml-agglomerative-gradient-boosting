@@ -21,3 +21,5 @@ tests/
 render.yaml
 README.md
 requirements.txt
+streamlit_app.py
+.streamlit/

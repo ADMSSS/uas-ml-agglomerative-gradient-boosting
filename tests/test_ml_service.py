@@ -144,6 +144,17 @@ class TestMLService(unittest.TestCase):
         with self.assertRaises(ValidationError):
             self.service.predict_banknote_batch(b"fake", "bad.xlsx")
 
+    def test_pickle_fallback_rebuilds_identical_models(self) -> None:
+        with mock.patch("ml_service.joblib.load", side_effect=RuntimeError("simulated version mismatch")):
+            rebuilt = MLService(BASE_DIR)
+        vip = rebuilt.assign_single_customer(recency=5, frequency=25, monetary=15000.0)
+        self.assertEqual(vip["cluster_id"], 3)
+        self.assertAlmostEqual(vip["nearest_distance"], 0.8690, places=3)
+        auth = rebuilt.predict_banknote(3.6216, 8.6661, -2.8073, -0.4470)
+        fake = rebuilt.predict_banknote(-2.8500, -6.2000, 5.4000, -1.1000)
+        self.assertEqual(auth["predicted_class"], 0)
+        self.assertEqual(fake["predicted_class"], 1)
+
 
 class TestWebAPI(AsyncHTTPTestCase):
     """Integration tests for Tornado REST endpoints and security controls."""

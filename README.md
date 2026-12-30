@@ -12,7 +12,8 @@ Aplikasi web dan notebook pemodelan untuk Proyek Ujian Akhir Semester (UAS) mata
 ├── 00_UAS_ML_Gabungan_Agglomerative_GradientBoosting.ipynb
 ├── 01_Clustering_Agglomerative_Online_Retail.ipynb
 ├── 02_Classification_GradientBoosting_Banknote.ipynb
-├── app.py                             # Server web Tornado & REST API
+├── app.py                             # Server web Tornado & REST API (lokal / Docker / Render)
+├── streamlit_app.py                   # Antarmuka Streamlit (gratis tanpa kartu di Streamlit Cloud)
 ├── ml_service.py                      # Layanan preprocessing, clustering, dan klasifikasi
 ├── web/                               # Antarmuka web responsif (HTML, CSS, JS)
 ├── artifacts/                         # Model terlatih (.joblib), metadata (.json), ringkasan (.csv)
@@ -51,13 +52,15 @@ python -m unittest discover -s tests -v
 
 ## Deploy Live ke Cloud (Gratis dari GitHub)
 
-Karena aplikasi menggunakan backend Python (Tornado + scikit-learn), GitHub Pages tidak dapat menjalankan server Python. Repositori ini sudah dilengkapi konfigurasi siap pakai untuk hosting gratis:
+### Opsi 1 (Gratis Tanpa Kartu Debit/Kredit): Streamlit Community Cloud
+1. Buka [share.streamlit.io](https://share.streamlit.io) dan login dengan akun GitHub.
+2. Klik **Create app** -> pilih repositori `ADMSSS/uas-ml-agglomerative-gradient-boosting`, branch `main`, dan **Main file path**: `streamlit_app.py`.
+3. Buka **Advanced settings**, pilih **Python version: 3.13**, lalu klik **Deploy**.
 
-### Opsi 1: Render.com (Blueprint / Web Service)
+### Opsi 2: Render.com (Blueprint / Web Service)
 1. Buka [render.com](https://render.com) dan login dengan akun GitHub.
 2. Pilih **New +** -> **Blueprint** (atau **Web Service**), lalu hubungkan repositori `ADMSSS/uas-ml-agglomerative-gradient-boosting`.
 3. Render otomatis membaca `render.yaml` (Python 3.13.4, `pip install -r requirements-prod.txt`, `python app.py`, health check `/healthz`).
 
-### Opsi 2: Hugging Face Spaces (Docker)
-1. Buat Space baru di [huggingface.co/spaces](https://huggingface.co/spaces) dengan SDK **Docker** (tambahkan YAML header `sdk: docker` dan `app_port: 7860` pada `README.md` Space).
-2. `Dockerfile` sudah menyiapkan port `7860`, binding `0.0.0.0`, dan header iframe otomatis saat `SPACE_ID` aktif. *(Catatan: Hugging Face Spaces membatasi berkas non-LFS maksimal 10 MB, sehingga berkas `Online Retail.xlsx` tidak perlu ikut di-push ke repo Space karena tidak dibaca saat runtime aplikasi.)*
+### Opsi 3: Docker Lokal / Cloud Container
+Jalankan lewat `Dockerfile` (port `7860`, binding `0.0.0.0`, memakai `requirements-prod.txt`).
